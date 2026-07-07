@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Host Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎤 Host Dashboard</h1>
+
+{% if queue %}
+
+<h2>🎵 Now Playing</h2>
+
+<div class="card">
+
+<h3>{{ queue[0].title }}</h3>
+
+<p>{{ queue[0].artist }}</p>
+
+<h2>🎤 Singer</h2>
+
+<h3>{{ queue[0].singer }}</h3>
+
+<br>
+
+<button onclick="alert('YouTube player coming next!')">
+▶ Play
+</button>
+
+<form action="/next" method="POST">
+
+<button type="submit">
+
+⏭ Next Singer
+
+</button>
+
+</form>
+
+</div>
+
+<h2>Waiting Queue</h2>
+
+<ul>
+
+{% for song in queue[1:] %}
+
+<li>
+
+<b>{{ song.singer }}</b>
+
+<br>
+
+🎵 {{ song.title }}
+
+<br>
+
+{{ song.artist }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<h2>No singers waiting.</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

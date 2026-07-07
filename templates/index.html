@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenKaraoke</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎤 OpenKaraoke</h1>
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Search songs"
+value="{{ search }}">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<h2>Search Results</h2>
+
+<ul>
+
+{% for song in results %}
+
+<li>
+
+<strong>{{ song.title }}</strong><br>
+
+{{ song.artist }}
+
+<br><br>
+
+<form action="/add/{{ song.id }}" method="POST">
+
+<input
+type="text"
+name="singer"
+placeholder="Your name"
+required>
+
+<br><br>
+
+<button type="submit">
+➕ Add to Queue
+</button>
+
+</form>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<h2>Queue</h2>
+
+<ul>
+
+{% for song in queue %}
+
+<li>
+
+<b>{{ song.singer }}</b>
+
+<br>
+
+🎵 {{ song.title }}
+
+<br>
+
+{{ song.artist }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</body>
+</html>
